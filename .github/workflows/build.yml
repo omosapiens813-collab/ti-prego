@@ -1,0 +1,28 @@
+name: Build NDS
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    container:
+      image: devkitpro/devkitarm
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Build NDS project
+      run: |
+        cd $GITHUB_WORKSPACE
+        make
+
+    - name: Upload NDS artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: nds-build
+        path: "*.nds"
